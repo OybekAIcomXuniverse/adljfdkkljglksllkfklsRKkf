@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Чиқимга йўналтирилган депозит волатиллик индикатори</title>
+
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 36px;
+      line-height: 1.6;
+      color: #1f2937;
+      background: #fbfcfe;
+      max-width: 980px;
+    }
+    h1 {
+      color: #0b3c5d;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: #4b5563;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-left: 5px solid #1f5fa0;
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin: 18px 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+    .formula {
+      background: #f6f9fc;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 12px 0 10px 0;
+      overflow-x: auto;
+      font-size: 1.05rem;
+    }
+    .small {
+      color: #4b5563;
+      font-size: 0.96rem;
+    }
+    ul {
+      margin-top: 8px;
+    }
+    .highlight {
+      background: #eef6ff;
+      border: 1px solid #d6e8ff;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 22px 0;
+    }
+    .footer {
+      margin-top: 28px;
+      color: #4b5563;
+      font-size: 0.94rem;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Чиқимга йўналтирилган депозит волатиллик индикатори</h1>
+  <div class="subtitle">
+    Ушбу индикатор қуйидиги босқичларда ҳисобланади:
+  </div>
+
+  <div class="highlight">
+    <b>Фойдаланилган маълумотлар:</b> Ҳар бир ҳисобварақ учун бир йил давомидаги
+    <b>12 та ой охиридаги баланс</b> олинади:
+    январь охири, февраль охири, …, декабрь охири.  
+    Шу тариқа ҳар бир ҳисобварақ учун <b>11 та ойлик баланс ўзгариши</b> ҳисобланади.
+  </div>
+
+  <div class="card">
+    <h2>1. Ойлик баланс ўзгариши</h2>
+    <div class="formula">
+      $$
+      \Delta B_{i,t} = \frac{B_{i,t} - B_{i,t-1}}{B_{i,t-1}}
+      $$
+    </div>
+    <div class="small">
+      Бу ерда $B_{i,t}$ — $i$ ҳисобварағининг $t$ ойдаги ой охири баланси.  
+      Формула баланснинг нисбий ойлик ўзгаришини кўрсатади.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Фақат чиқимларни танлаб олиш</h2>
+    <div class="formula">
+      $$
+      O_{i,t} = \min(\Delta B_{i,t},\, 0)
+      $$
+    </div>
+    <div class="small">
+      Агар баланс ошса, қиймат 0 га тенг қилинади.  
+      Агар баланс камайса, манфий ўзгариш сақланади.  
+      Шу сабабли индикатор фақат <b>депозит чиқимларини</b> ҳисобга олади.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Ҳисобварақ даражасидаги чиқим волатиллиги</h2>
+    <div class="formula">
+      $$
+      \sigma_i^{-} = \operatorname{StdDev}(O_{i,t})
+      $$
+    </div>
+    <div class="small">
+      Бу $i$ ҳисобварағи учун йил давомидаги манфий ўзгаришларнинг стандарт оғиши.  
+      Қиймат катта бўлса, бу ҳисобварақда чиқимлар кўпроқ ва беқарор бўлганини англатади.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>4. Банк ёки портфель даражасидаги индекс</h2>
+    <div class="formula">
+      $$
+      \text{OFVI} = \frac{\sum_i w_i \,\sigma_i^{-}}{\sum_i w_i}
+      $$
+    </div>
+    <div class="small">
+      Бу ерда $w_i$ — $i$ ҳисобварағининг вазни (кўрилган даврдаги ўртача баланс).
+      Ушбу формула барча ҳисобварақлар бўйича чиқим волатиллигини бирлаштириб,
+      умумий индикаторни ҳосил қилади.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Қисқача талқин қилсак:</h2>
+    <ul>
+      <li><b>Паст OFVI</b> — депозитлар нисбатан барқарор.</li>
+      <li><b>Юқори OFVI</b> — депозитлар беқарор ва чиқим хавфи юқори.</li>
+      <li>Индекс фақат манфий ўзгаришларни ҳисобга олгани учун
+      у <b>ликвидлик хавфини</b> яхшироқ акс эттиради.</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    Қисқача айтганда, ушбу индикатор депозит балансларининг
+    <b>пасайиш томонлама волатиллигини</b> ўлчайди
+    ва ҳар бир ҳисобварақнинг <b>бир йиллик, яъни 12 ойнинг ой охири баланси</b> асосида ҳисобланади.
+  </div>
+
+</body>
+</html>
